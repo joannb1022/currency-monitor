@@ -1,18 +1,18 @@
 # Currency Monitor
 
-Program w Go udostępniający kursy walut z API Narodowego Banku Polskiego.
+A Go application that serves currency exchange rates from the National Bank of Poland (NBP) API.
 
-## Źródło danych
+## Data source
 
-Strona NBP: `GET https://nbp.pl`.
+NBP website: `GET https://nbp.pl`.
 
-Do pobrania aktualnej tabeli A w JSON używamy API NBP: [GET https://api.nbp.pl/api/exchangerates/tables/A/?format=json](https://api.nbp.pl/api/exchangerates/tables/A/?format=json). Strona `nbp.pl` jest stroną główną; dane tabeli w formacie JSON zwraca adres API `api.nbp.pl`.
+To retrieve the current Table A as JSON, use the NBP API: [GET https://api.nbp.pl/api/exchangerates/tables/A/?format=json](https://api.nbp.pl/api/exchangerates/tables/A/?format=json). The `nbp.pl` address is the NBP website; the `api.nbp.pl` address returns the exchange-rate data as JSON.
 
-Tabela A zawiera średnie kursy (`mid`). API zwraca odpowiedź jako tablicę JSON, nawet gdy pobierana jest tylko najnowsza tabela.
+Table A contains average exchange rates (`mid`). The API returns a JSON array, even when requesting only the latest table.
 
-## Struktury odpowiedzi
+## Response types
 
-Struktury Go odpowiadają polom używanym przez ten projekt:
+The Go types correspond to the fields used by this project:
 
 ```go
 type NBPTable struct {
@@ -27,6 +27,6 @@ type NBPRate struct {
 }
 ```
 
-Odpowiedź tabeli dekodujemy do `[]NBPTable`. `EffectiveDate` jest datą publikacji tabeli, a każdy element `Rates` opisuje walutę i jej kurs średni.
+The table response is decoded into `[]NBPTable`. `EffectiveDate` is the table's publication date, and each item in `Rates` describes a currency and its average exchange rate.
 
-Dokumentacja API: [NBP Web API](https://api.nbp.pl/).
+API documentation: [NBP Web API](https://api.nbp.pl/).
