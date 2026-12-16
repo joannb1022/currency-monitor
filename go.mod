@@ -1,3 +1,3 @@
-module currency-monitor
+module currencymonitor
 
 go 1.27.5

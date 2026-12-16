@@ -1,4 +1,4 @@
-package currencymonitor
+package nbpcurrencymonitor
 
 import (
 	"strings"
